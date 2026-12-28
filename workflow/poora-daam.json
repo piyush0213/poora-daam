@@ -229,12 +229,12 @@
     {
      "key": "account",
      "kind": "code",
-     "hint": "bank account, as printed"
+     "hint": "the value beside 'Bank account'"
     },
     {
      "key": "bill_no",
      "kind": "code",
-     "hint": "the bill number this payment is against"
+     "hint": "the value beside 'Against bill no.', not the bank account"
     },
     {
      "key": "paid",
