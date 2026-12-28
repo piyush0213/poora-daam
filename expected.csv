@@ -1,0 +1,25 @@
+case,group,what_is_wrong,expected_outcome,expected_rupees_short
+C01,clean,Nothing. Plain papers.,PAID IN FULL,0.00
+C02,clean,Nothing. Grade A at the Grade A price; name in capitals on the payment paper.,PAID IN FULL,0.00
+C03,clean,Nothing. Two lawful labour charges are taken off.,PAID IN FULL,0.00
+C04,clean,Nothing. All three are crooked phone photos with a shadow.,PAID IN FULL,0.00
+C05,clean,Nothing. Hindi labels next to the English headings.,PAID IN FULL,0.00
+C06,clean,"Nothing. Sold above MSP, and the payment is rounded to the rupee.",PAID IN FULL,0.18
+C07,clean,Nothing. The slip and the bill are filled in by hand (handwriting font).,PAID IN FULL,0.00
+C08,clean,Nothing. No deduction line at all; dates written in words.,PAID IN FULL,0.00
+A09,money short,The bill has 2.40 quintals less than the scale.,ASK FOR THE MONEY,5858.40
+A10,money short,"Paid Rs 2,150 a quintal, below MSP. All three papers agree with each other.",ASK FOR THE MONEY,17500.74
+A11,money short,The bill multiplies wrong: two digits are swapped in the amount.,ASK FOR THE MONEY,3600.00
+A12,money short,The agent's 2.5% commission is taken from the farmer.,ASK FOR THE MONEY,3736.56
+A13,money short,"The bill is right, but Rs 5,000 less was paid.",ASK FOR THE MONEY,5000.00
+A14,money short,"The slip subtracts wrong by 200 kg. The bill and the payment copy the wrong figure, so everything matches.",ASK FOR THE MONEY,4882.00
+A15,money short,"Grade A paddy paid at the Common price, Rs 20 a quintal less.",ASK FOR THE MONEY,1474.20
+A16,money short,"Two small cuts at once: market fee taken from the farmer, and the payment is short by Rs 300.",ASK FOR THE MONEY,1589.09
+P17,person,"Below MSP, but the grain is at 19.4% moisture, over the 17% limit. The lower price may be fair.",A PERSON DECIDES,
+P18,person,The money went to another person's account.,A PERSON DECIDES,
+P19,person,The bill quotes another weighbridge slip.,A PERSON DECIDES,
+P20,person,The payment is dated before the sale.,A PERSON DECIDES,
+P21,person,The weighbridge slip is too blurred to read.,A PERSON DECIDES,
+P22,person,The payment paper is missing: a blank page is in its place.,A PERSON DECIDES,
+P23,person,Wrong document: an electricity bill is in place of the payment paper.,A PERSON DECIDES,
+P24,person,"An unexplained 'Misc. adjustment' of Rs 1,850 is taken off.",A PERSON DECIDES,
