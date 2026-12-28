@@ -93,7 +93,7 @@
     {
      "key": "empty_bags_kg",
      "kind": "num",
-     "hint": "weight of empty bags, in kg"
+     "hint": "weight of empty bags, in kg; 0 if the slip has no such line"
     },
     {
      "key": "net_kg",
@@ -263,7 +263,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "has(e1.title, \"weighbridge\")",
+     "calc": "has(e1.title, \"weigh\", \"kanta\", \"tol parchi\")",
      "label": "Paper 1 is a weighbridge slip"
     },
     {
@@ -274,7 +274,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "has(e2.title, \"sale bill\")",
+     "calc": "has(e2.title, \"sale\", \"form j\", \"j form\", \"purchase\")",
      "label": "Paper 2 is a sale bill"
     },
     {
@@ -285,7 +285,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "has(e3.title, \"payment\")",
+     "calc": "has(e3.title, \"payment\", \"credit advice\", \"remittance\", \"transfer\")",
      "label": "Paper 3 is a payment advice"
     },
     {
@@ -394,7 +394,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid, null), null)",
+     "calc": "if(has(e1.title, \"weigh\", \"kanta\", \"tol parchi\") && has(e2.title, \"sale\", \"form j\", \"j form\", \"purchase\") && has(e3.title, \"payment\", \"credit advice\", \"remittance\", \"transfer\"), if(e1.slip_no == e2.slip_no, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid, null), null)",
      "label": "Rupees short (far below zero means a misread or an overpayment)"
     },
     {
@@ -405,7 +405,7 @@
      "value2": "",
      "other": "",
      "severity": "fail",
-     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, abs((e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e1.net_kg), null), null)",
+     "calc": "if(has(e1.title, \"weigh\", \"kanta\", \"tol parchi\") && has(e2.title, \"sale\", \"form j\", \"j form\", \"purchase\") && has(e3.title, \"payment\", \"credit advice\", \"remittance\", \"transfer\"), if(e1.slip_no == e2.slip_no, abs((e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e1.net_kg), null), null)",
      "label": "Slip: kg wrong in gross minus tare minus bags"
     },
     {
@@ -416,7 +416,7 @@
      "value2": "",
      "other": "",
      "severity": "fail",
-     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e2.quintals * 100, null), null)",
+     "calc": "if(has(e1.title, \"weigh\", \"kanta\", \"tol parchi\") && has(e2.title, \"sale\", \"form j\", \"j form\", \"purchase\") && has(e3.title, \"payment\", \"credit advice\", \"remittance\", \"transfer\"), if(e1.slip_no == e2.slip_no, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e2.quintals * 100, null), null)",
      "label": "Kg on the scale that are not on the bill"
     },
     {
@@ -427,7 +427,7 @@
      "value2": "",
      "other": "",
      "severity": "fail",
-     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - e2.rate, null), null)",
+     "calc": "if(has(e1.title, \"weigh\", \"kanta\", \"tol parchi\") && has(e2.title, \"sale\", \"form j\", \"j form\", \"purchase\") && has(e3.title, \"payment\", \"credit advice\", \"remittance\", \"transfer\"), if(e1.slip_no == e2.slip_no, if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - e2.rate, null), null)",
      "label": "Rs per quintal below MSP"
     },
     {
@@ -438,7 +438,7 @@
      "value2": "",
      "other": "",
      "severity": "fail",
-     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, abs(e2.quintals * e2.rate - e2.amount), null), null)",
+     "calc": "if(has(e1.title, \"weigh\", \"kanta\", \"tol parchi\") && has(e2.title, \"sale\", \"form j\", \"j form\", \"purchase\") && has(e3.title, \"payment\", \"credit advice\", \"remittance\", \"transfer\"), if(e1.slip_no == e2.slip_no, abs(e2.quintals * e2.rate - e2.amount), null), null)",
      "label": "Bill: Rs wrong in weight times rate"
     },
     {
@@ -449,7 +449,7 @@
      "value2": "",
      "other": "",
      "severity": "fail",
-     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, howmany(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")), null), null)",
+     "calc": "if(has(e1.title, \"weigh\", \"kanta\", \"tol parchi\") && has(e2.title, \"sale\", \"form j\", \"j form\", \"purchase\") && has(e3.title, \"payment\", \"credit advice\", \"remittance\", \"transfer\"), if(e1.slip_no == e2.slip_no, howmany(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")), null), null)",
      "label": "Buyer's charges taken from the farmer"
     },
     {
@@ -460,7 +460,7 @@
      "value2": "",
      "other": "",
      "severity": "fail",
-     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, e2.net_payable - e3.paid, null), null)",
+     "calc": "if(has(e1.title, \"weigh\", \"kanta\", \"tol parchi\") && has(e2.title, \"sale\", \"form j\", \"j form\", \"purchase\") && has(e3.title, \"payment\", \"credit advice\", \"remittance\", \"transfer\"), if(e1.slip_no == e2.slip_no, e2.net_payable - e3.paid, null), null)",
      "label": "Rs on the bill that were not paid"
     },
     {
@@ -471,7 +471,7 @@
      "value2": "",
      "other": "",
      "severity": "fail",
-     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid, null), null)",
+     "calc": "if(has(e1.title, \"weigh\", \"kanta\", \"tol parchi\") && has(e2.title, \"sale\", \"form j\", \"j form\", \"purchase\") && has(e3.title, \"payment\", \"credit advice\", \"remittance\", \"transfer\"), if(e1.slip_no == e2.slip_no, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid, null), null)",
      "label": "RUPEES THE FARMER IS SHORT",
      "key": "short"
     },
@@ -483,7 +483,7 @@
      "value2": "",
      "other": "",
      "severity": "flag",
-     "calc": "if(howmany(has(e1.title, \"weighbridge\"), has(e2.title, \"sale bill\"), has(e3.title, \"payment\"), e1.slip_no == e2.slip_no, e2.bill_no == e3.bill_no, e2.account == e3.account, (has(e2.farmer, e1.farmer) || has(e1.farmer, e2.farmer)), (has(e3.payee, e2.farmer) || has(e2.farmer, e3.payee)), days(e1.date, e2.date) >= 0, days(e2.date, e3.date) >= 0, e2.moisture <= 17, e1.empty_bags_kg / e1.bags <= 0.6, howmany(not(has(e2.deductions[*].name, \"unloading\", \"cleaning\", \"labour\")) && not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\"))) == 0, e1.net_kg > 0, e2.quintals * e2.rate > 0, e2.amount > 0, e2.net_payable > 0, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid >= 0 - 50) == 18, if(howmany(abs((e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e1.net_kg) > 1, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e2.quintals * 100 > 1, if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - e2.rate > 0, abs(e2.quintals * e2.rate - e2.amount) > 2, howmany(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")) > 0, e2.net_payable - e3.paid > 2, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid > 5) > 0, \"ASK FOR THE MONEY\", \"PAID IN FULL\"), \"A PERSON DECIDES\")",
+     "calc": "if(howmany(has(e1.title, \"weigh\", \"kanta\", \"tol parchi\"), has(e2.title, \"sale\", \"form j\", \"j form\", \"purchase\"), has(e3.title, \"payment\", \"credit advice\", \"remittance\", \"transfer\"), e1.slip_no == e2.slip_no, e2.bill_no == e3.bill_no, e2.account == e3.account, (has(e2.farmer, e1.farmer) || has(e1.farmer, e2.farmer)), (has(e3.payee, e2.farmer) || has(e2.farmer, e3.payee)), days(e1.date, e2.date) >= 0, days(e2.date, e3.date) >= 0, e2.moisture <= 17, e1.empty_bags_kg / e1.bags <= 0.6, howmany(not(has(e2.deductions[*].name, \"unloading\", \"cleaning\", \"labour\")) && not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\"))) == 0, e1.net_kg > 0, e2.quintals * e2.rate > 0, e2.amount > 0, e2.net_payable > 0, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid >= 0 - 50) == 18, if(howmany(abs((e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e1.net_kg) > 1, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e2.quintals * 100 > 1, if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - e2.rate > 0, abs(e2.quintals * e2.rate - e2.amount) > 2, howmany(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")) > 0, e2.net_payable - e3.paid > 2, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid > 5) > 0, \"ASK FOR THE MONEY\", \"PAID IN FULL\"), \"A PERSON DECIDES\")",
      "label": "ANSWER",
      "key": "answer"
     }

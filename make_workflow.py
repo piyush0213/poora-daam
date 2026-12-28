@@ -11,7 +11,7 @@ def rule(sev,op,value="",calc="",field="",label="",other="",value2="",key=""):
     return r
 def doc(i,title,exp,after): return dict(id=i,title=title,type="document",expected=exp,verify=False,onMismatch="stop",sample=None,fileName=None,slot=title,after=after)
 def ext(i,title,d,fields,tables=None): return dict(id=i,title=title,after=[d],type="extract",doc=d,pages=dict(mode="first",list=""),fields=fields,tables=tables or [],when=None)
-OK='has(e1.title, "weighbridge") && has(e2.title, "sale bill") && has(e3.title, "payment")'
+OK='has(e1.title, "weigh", "kanta", "tol parchi") && has(e2.title, "sale", "form j", "j form", "purchase") && has(e3.title, "payment", "credit advice", "remittance", "transfer")'
 MSP='if(has(e2.grade, "grade a"), 2461, 2441)'
 NET='(e1.gross_kg - e1.tare_kg - e1.empty_bags_kg)'
 BAD='has(e2.deductions[*].name, "commission", "arhtiya", "dami", "market fee", "cess", "rural development")'
@@ -23,9 +23,9 @@ GAP=f'{NET} / 100 * {RATE} - sum(pick(e2.deductions[*].amount, not({BAD}))) - e3
 SAME='e1.slip_no == e2.slip_no'
 g=lambda x:f'if({OK}, if({SAME}, {x}, null), null)'
 rules=[
- rule("flag","equals","true",calc='has(e1.title, "weighbridge")',label="Paper 1 is a weighbridge slip"),
- rule("flag","equals","true",calc='has(e2.title, "sale bill")',label="Paper 2 is a sale bill"),
- rule("flag","equals","true",calc='has(e3.title, "payment")',label="Paper 3 is a payment advice"),
+ rule("flag","equals","true",calc='has(e1.title, "weigh", "kanta", "tol parchi")',label="Paper 1 is a weighbridge slip"),
+ rule("flag","equals","true",calc='has(e2.title, "sale", "form j", "j form", "purchase")',label="Paper 2 is a sale bill"),
+ rule("flag","equals","true",calc='has(e3.title, "payment", "credit advice", "remittance", "transfer")',label="Paper 3 is a payment advice"),
  rule("flag","same_as",field="e1.slip_no",other="e2.slip_no"),
  rule("flag","same_as",field="e2.bill_no",other="e3.bill_no"),
  rule("flag","name_match",field="e2.farmer",other="e1.farmer"),
@@ -45,7 +45,7 @@ rules=[
  rule("fail","at_most","5",calc=g(GAP),label="RUPEES THE FARMER IS SHORT",key="short"),
 ]
 # One plain answer. howmany() counts only what is surely true, so an unread value can never lead to "paid" or "ask".
-SURE=['has(e1.title, "weighbridge")','has(e2.title, "sale bill")','has(e3.title, "payment")',SAME,'e2.bill_no == e3.bill_no','e2.account == e3.account',
+SURE=['has(e1.title, "weigh", "kanta", "tol parchi")','has(e2.title, "sale", "form j", "j form", "purchase")','has(e3.title, "payment", "credit advice", "remittance", "transfer")',SAME,'e2.bill_no == e3.bill_no','e2.account == e3.account',
  '(has(e2.farmer, e1.farmer) || has(e1.farmer, e2.farmer))','(has(e3.payee, e2.farmer) || has(e2.farmer, e3.payee))',
  'days(e1.date, e2.date) >= 0','days(e2.date, e3.date) >= 0','e2.moisture <= 17','e1.empty_bags_kg / e1.bags <= 0.6',
  f'howmany(not({LAW}) && not({BAD})) == 0','e1.net_kg > 0','e2.quintals * e2.rate > 0','e2.amount > 0','e2.net_payable > 0',f'{GAP} >= 0 - 50']
@@ -55,7 +55,7 @@ rules.append(rule("flag","present",calc=f'if(howmany({", ".join(SURE)}) == {len(
 W=lambda v:dict(block="c1",field="answer",op="equals",value=v)
 wf=dict(id="pooradaam",name="Poora Daam: was the farmer paid in full?",blocks=[
  doc("d1","Weighbridge slip","weighbridge slip",[]),doc("d2","Sale bill","mandi sale bill given to the farmer",["d1"]),doc("d3","Payment advice","bank payment advice",["d2"]),
- ext("e1","From the slip","d1",[F("title","str",T),F("slip_no","code",""),F("date","date","day first"),F("farmer","str","the farmer's name only"),F("bags","num","number of bags"),F("gross_kg","num","gross weight, in kg"),F("tare_kg","num","tare weight, the empty vehicle, in kg"),F("empty_bags_kg","num","weight of empty bags, in kg"),F("net_kg","num","net weight exactly as printed; do not work it out")]),
+ ext("e1","From the slip","d1",[F("title","str",T),F("slip_no","code",""),F("date","date","day first"),F("farmer","str","the farmer's name only"),F("bags","num","number of bags"),F("gross_kg","num","gross weight, in kg"),F("tare_kg","num","tare weight, the empty vehicle, in kg"),F("empty_bags_kg","num","weight of empty bags, in kg; 0 if the slip has no such line"),F("net_kg","num","net weight exactly as printed; do not work it out")]),
  ext("e2","From the bill","d2",[F("title","str",T),F("bill_no","code",""),F("date","date","day first"),F("farmer","str","the farmer's name only"),F("slip_no","code","the weighbridge slip number written on the bill"),F("account","code","farmer bank account, as printed"),F("moisture","num","moisture percent"),F("grade","str","grade of the crop: Common or Grade A"),F("quintals","num","weight in quintals"),F("rate","money","rate per quintal"),F("amount","money","amount for the crop before deductions, exactly as printed; do not work it out"),F("net_payable","money","net payable exactly as printed; do not work it out")],
    [dict(key="deductions",columns=[F("name","str","what is taken off"),F("amount","money","rupees taken off")],hint="every line under Deductions; an empty list if the bill has no Deductions table")]),
  ext("e3","From the payment","d3",[F("title","str",T),F("date","date","date of payment, day first"),F("payee","str","paid to"),F("account","code","the value beside 'Bank account'"),F("bill_no","code","the value beside 'Against bill no.', not the bank account"),F("paid","money","amount credited")]),

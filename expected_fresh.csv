@@ -1,0 +1,7 @@
+case,group,what_is_wrong,expected_outcome,expected_rupees_short
+F25,clean,Nothing. New layout.,PAID IN FULL,0.00
+F26,clean,"Nothing. New layout, crooked phone photos, Grade A.",PAID IN FULL,0.00
+F27,money short,"New layout. Grade A paid at Rs 2,390, below MSP.",ASK FOR THE MONEY,4727.18
+F28,money short,"New layout. Commission taken from the farmer, in a crooked photo.",ASK FOR THE MONEY,3488.80
+F29,person,New layout. The Form J belongs to another slip.,A PERSON DECIDES,
+F30,person,"New layout. The Form J was uploaded twice, once in place of the slip.",A PERSON DECIDES,
