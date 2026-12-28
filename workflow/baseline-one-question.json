@@ -1,0 +1,47 @@
+{
+ "id": "pdbaseline",
+ "name": "Baseline: ask Patram in one step",
+ "blocks": [
+  {
+   "id": "b1",
+   "title": "All three papers",
+   "type": "document",
+   "expected": "three mandi papers",
+   "verify": false,
+   "onMismatch": "stop",
+   "sample": null,
+   "fileName": null,
+   "after": [],
+   "batch": true
+  },
+  {
+   "id": "b2",
+   "title": "One question",
+   "after": [
+    "b1"
+   ],
+   "type": "extract",
+   "doc": "b1",
+   "pages": {
+    "mode": "all",
+    "list": ""
+   },
+   "fields": [
+    {
+     "key": "answer",
+     "kind": "str",
+     "hint": "These pages are a farmer's weighbridge slip, sale bill and payment advice for a paddy sale. MSP is Rs 2441 a quintal for Common and Rs 2461 for Grade A. Commission and market fee must not be taken from the farmer. If a page is unreadable, missing, wrong or about another sale, or moisture is over 17 percent, a person must decide. Answer with exactly one of: PAID IN FULL, ASK FOR THE MONEY, A PERSON DECIDES"
+    },
+    {
+     "key": "rupees_short",
+     "kind": "money",
+     "hint": "rupees the farmer is short compared with the full price; 0 if none"
+    }
+   ],
+   "tables": [],
+   "when": null
+  }
+ ],
+ "version": 2,
+ "real": []
+}
