@@ -1,0 +1,470 @@
+[
+  {
+    "run": 1,
+    "file": "C01.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "b2": {
+        "answer": null,
+        "rupees_short": null
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C01.pdf",
+      "startedAt": 1798478821387,
+      "endedAt": 1798478828279,
+      "entries": [
+        {
+          "block": "b1",
+          "title": "All three papers",
+          "type": "document",
+          "start": 1798478821387,
+          "end": 1798478826560,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "b2",
+          "title": "One question",
+          "type": "extract",
+          "start": 1798478826560,
+          "end": 1798478828279,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; These pages are a farmer's weighbridge slip, sale bill and payment advice for a paddy sale. MSP is Rs 2441 a quintal for Common and Rs 2461 for Grade A. Commission and market fee must not be taken from the farmer. If a page is unreadable, missing, wrong or about another sale, or moisture is over 17 percent, a person must decide. Answer with exactly one of: PAID IN FULL, ASK FOR THE MONEY, A PERSON DECIDES), rupees_short (an amount as a plain number, with no currency sign or commas; rupees the farmer is short compared with the full price; 0 if none). Use null for anything that is not on the page.",
+          "answer": "null",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 2,
+    "file": "C04.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "b2": {
+        "answer": null,
+        "rupees_short": null
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: C04.pdf",
+      "startedAt": 1798478821388,
+      "endedAt": 1798478831293,
+      "entries": [
+        {
+          "block": "b1",
+          "title": "All three papers",
+          "type": "document",
+          "start": 1798478821388,
+          "end": 1798478827606,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "b2",
+          "title": "One question",
+          "type": "extract",
+          "start": 1798478827606,
+          "end": 1798478831293,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; These pages are a farmer's weighbridge slip, sale bill and payment advice for a paddy sale. MSP is Rs 2441 a quintal for Common and Rs 2461 for Grade A. Commission and market fee must not be taken from the farmer. If a page is unreadable, missing, wrong or about another sale, or moisture is over 17 percent, a person must decide. Answer with exactly one of: PAID IN FULL, ASK FOR THE MONEY, A PERSON DECIDES), rupees_short (an amount as a plain number, with no currency sign or commas; rupees the farmer is short compared with the full price; 0 if none). Use null for anything that is not on the page.",
+          "answer": "null",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 3,
+    "file": "A09.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "b2": {
+        "answer": null,
+        "rupees_short": null
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: A09.pdf",
+      "startedAt": 1798478828279,
+      "endedAt": 1798478833111,
+      "entries": [
+        {
+          "block": "b1",
+          "title": "All three papers",
+          "type": "document",
+          "start": 1798478828279,
+          "end": 1798478831395,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "b2",
+          "title": "One question",
+          "type": "extract",
+          "start": 1798478831395,
+          "end": 1798478833111,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; These pages are a farmer's weighbridge slip, sale bill and payment advice for a paddy sale. MSP is Rs 2441 a quintal for Common and Rs 2461 for Grade A. Commission and market fee must not be taken from the farmer. If a page is unreadable, missing, wrong or about another sale, or moisture is over 17 percent, a person must decide. Answer with exactly one of: PAID IN FULL, ASK FOR THE MONEY, A PERSON DECIDES), rupees_short (an amount as a plain number, with no currency sign or commas; rupees the farmer is short compared with the full price; 0 if none). Use null for anything that is not on the page.",
+          "answer": "null",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 4,
+    "file": "A10.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "b2": {
+        "answer": null,
+        "rupees_short": null
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: A10.pdf",
+      "startedAt": 1798478831293,
+      "endedAt": 1798478837974,
+      "entries": [
+        {
+          "block": "b1",
+          "title": "All three papers",
+          "type": "document",
+          "start": 1798478831293,
+          "end": 1798478835544,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "b2",
+          "title": "One question",
+          "type": "extract",
+          "start": 1798478835544,
+          "end": 1798478837974,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; These pages are a farmer's weighbridge slip, sale bill and payment advice for a paddy sale. MSP is Rs 2441 a quintal for Common and Rs 2461 for Grade A. Commission and market fee must not be taken from the farmer. If a page is unreadable, missing, wrong or about another sale, or moisture is over 17 percent, a person must decide. Answer with exactly one of: PAID IN FULL, ASK FOR THE MONEY, A PERSON DECIDES), rupees_short (an amount as a plain number, with no currency sign or commas; rupees the farmer is short compared with the full price; 0 if none). Use null for anything that is not on the page.",
+          "answer": "null",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 5,
+    "file": "A11.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "b2": {
+        "answer": null,
+        "rupees_short": null
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: A11.pdf",
+      "startedAt": 1798478833111,
+      "endedAt": 1798478838454,
+      "entries": [
+        {
+          "block": "b1",
+          "title": "All three papers",
+          "type": "document",
+          "start": 1798478833111,
+          "end": 1798478836757,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "b2",
+          "title": "One question",
+          "type": "extract",
+          "start": 1798478836757,
+          "end": 1798478838454,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; These pages are a farmer's weighbridge slip, sale bill and payment advice for a paddy sale. MSP is Rs 2441 a quintal for Common and Rs 2461 for Grade A. Commission and market fee must not be taken from the farmer. If a page is unreadable, missing, wrong or about another sale, or moisture is over 17 percent, a person must decide. Answer with exactly one of: PAID IN FULL, ASK FOR THE MONEY, A PERSON DECIDES), rupees_short (an amount as a plain number, with no currency sign or commas; rupees the farmer is short compared with the full price; 0 if none). Use null for anything that is not on the page.",
+          "answer": "null",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 6,
+    "file": "A12.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "b2": {
+        "answer": null,
+        "rupees_short": null
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: A12.pdf",
+      "startedAt": 1798478837974,
+      "endedAt": 1798478843802,
+      "entries": [
+        {
+          "block": "b1",
+          "title": "All three papers",
+          "type": "document",
+          "start": 1798478837974,
+          "end": 1798478841791,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "b2",
+          "title": "One question",
+          "type": "extract",
+          "start": 1798478841791,
+          "end": 1798478843802,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; These pages are a farmer's weighbridge slip, sale bill and payment advice for a paddy sale. MSP is Rs 2441 a quintal for Common and Rs 2461 for Grade A. Commission and market fee must not be taken from the farmer. If a page is unreadable, missing, wrong or about another sale, or moisture is over 17 percent, a person must decide. Answer with exactly one of: PAID IN FULL, ASK FOR THE MONEY, A PERSON DECIDES), rupees_short (an amount as a plain number, with no currency sign or commas; rupees the farmer is short compared with the full price; 0 if none). Use null for anything that is not on the page.",
+          "answer": "null",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 7,
+    "file": "A13.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "b2": {
+        "answer": null,
+        "rupees_short": null
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: A13.pdf",
+      "startedAt": 1798478838454,
+      "endedAt": 1798478843992,
+      "entries": [
+        {
+          "block": "b1",
+          "title": "All three papers",
+          "type": "document",
+          "start": 1798478838454,
+          "end": 1798478842311,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "b2",
+          "title": "One question",
+          "type": "extract",
+          "start": 1798478842311,
+          "end": 1798478843991,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; These pages are a farmer's weighbridge slip, sale bill and payment advice for a paddy sale. MSP is Rs 2441 a quintal for Common and Rs 2461 for Grade A. Commission and market fee must not be taken from the farmer. If a page is unreadable, missing, wrong or about another sale, or moisture is over 17 percent, a person must decide. Answer with exactly one of: PAID IN FULL, ASK FOR THE MONEY, A PERSON DECIDES), rupees_short (an amount as a plain number, with no currency sign or commas; rupees the farmer is short compared with the full price; 0 if none). Use null for anything that is not on the page.",
+          "answer": "null",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 8,
+    "file": "A14.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "b2": {
+        "answer": null,
+        "rupees_short": null
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: A14.pdf",
+      "startedAt": 1798478843802,
+      "endedAt": 1798478848985,
+      "entries": [
+        {
+          "block": "b1",
+          "title": "All three papers",
+          "type": "document",
+          "start": 1798478843802,
+          "end": 1798478847312,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "b2",
+          "title": "One question",
+          "type": "extract",
+          "start": 1798478847312,
+          "end": 1798478848985,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; These pages are a farmer's weighbridge slip, sale bill and payment advice for a paddy sale. MSP is Rs 2441 a quintal for Common and Rs 2461 for Grade A. Commission and market fee must not be taken from the farmer. If a page is unreadable, missing, wrong or about another sale, or moisture is over 17 percent, a person must decide. Answer with exactly one of: PAID IN FULL, ASK FOR THE MONEY, A PERSON DECIDES), rupees_short (an amount as a plain number, with no currency sign or commas; rupees the farmer is short compared with the full price; 0 if none). Use null for anything that is not on the page.",
+          "answer": "null",
+          "retries": 0
+        }
+      ]
+    }
+  },
+  {
+    "run": 9,
+    "file": "A15.pdf",
+    "status": "done",
+    "error": null,
+    "decision": {
+      "rules": [],
+      "figures": [],
+      "tables": [],
+      "outcome": {
+        "status": "info",
+        "title": "No checks were added",
+        "summary": "The workflow read the page, but nothing was checked. Add a Check block to decide something."
+      }
+    },
+    "facts": {
+      "b2": {
+        "answer": null,
+        "rupees_short": null
+      }
+    },
+    "skipped": [],
+    "log": {
+      "name": "Workflow: A15.pdf",
+      "startedAt": 1798478843992,
+      "endedAt": 1798478849215,
+      "entries": [
+        {
+          "block": "b1",
+          "title": "All three papers",
+          "type": "document",
+          "start": 1798478843992,
+          "end": 1798478847553,
+          "status": "done",
+          "prompt": "",
+          "answer": "",
+          "retries": 0
+        },
+        {
+          "block": "b2",
+          "title": "One question",
+          "type": "extract",
+          "start": 1798478847553,
+          "end": 1798478849215,
+          "status": "done",
+          "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: answer (text; These pages are a farmer's weighbridge slip, sale bill and payment advice for a paddy sale. MSP is Rs 2441 a quintal for Common and Rs 2461 for Grade A. Commission and market fee must not be taken from the farmer. If a page is unreadable, missing, wrong or about another sale, or moisture is over 17 percent, a person must decide. Answer with exactly one of: PAID IN FULL, ASK FOR THE MONEY, A PERSON DECIDES), rupees_short (an amount as a plain number, with no currency sign or commas; rupees the farmer is short compared with the full price; 0 if none). Use null for anything that is not on the page.",
+          "answer": "null",
+          "retries": 0
+        }
+      ]
+    }
+  }
+]

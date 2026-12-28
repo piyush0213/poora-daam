@@ -2,7 +2,7 @@ case,group,what_is_wrong,expected,actual,match,expected_rupees_short,rupees_shor
 C01,clean,Nothing. Plain papers.,PAID IN FULL,PAID IN FULL,yes,0.00,0,11,
 C02,clean,Nothing. Grade A at the Grade A price; name in capitals on the payment paper.,PAID IN FULL,PAID IN FULL,yes,0.00,0,9,
 C03,clean,Nothing. Two lawful labour charges are taken off.,PAID IN FULL,PAID IN FULL,yes,0.00,0,9,
-C04,clean,Nothing. All three are crooked phone photos with a shadow.,PAID IN FULL,NOT RUN,,0.00,,
+C04,clean,Nothing. All three are crooked phone photos with a shadow.,PAID IN FULL,PAID IN FULL,yes,0.00,0,12,
 C05,clean,Nothing. Hindi labels next to the English headings.,PAID IN FULL,PAID IN FULL,yes,0.00,0,9,
 C06,clean,"Nothing. Sold above MSP, and the payment is rounded to the rupee.",PAID IN FULL,PAID IN FULL,yes,0.18,0.18,7,
 C07,clean,Nothing. The slip and the bill are filled in by hand (handwriting font).,PAID IN FULL,PAID IN FULL,yes,0.00,0,7,

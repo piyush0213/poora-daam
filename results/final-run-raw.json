@@ -9273,5 +9273,320 @@
     }
    ]
   }
+ },
+ {
+  "run": 1,
+  "file": "C04-1-slip.jpg",
+  "status": "done",
+  "error": null,
+  "decision": {
+   "rules": [
+    {
+     "id": "rule01",
+     "label": "Paper 1 is a weighbridge slip equals true",
+     "status": "pass",
+     "detail": "Paper 1 is a weighbridge slip is true."
+    },
+    {
+     "id": "rule02",
+     "label": "Paper 2 is a sale bill equals true",
+     "status": "pass",
+     "detail": "Paper 2 is a sale bill is true."
+    },
+    {
+     "id": "rule03",
+     "label": "Paper 3 is a payment advice equals true",
+     "status": "pass",
+     "detail": "Paper 3 is a payment advice is true."
+    },
+    {
+     "id": "rule04",
+     "label": "From the slip: slip_no matches From the bill: slip_no",
+     "status": "pass",
+     "detail": "From the slip: slip_no and From the bill: slip_no agree: WB21003."
+    },
+    {
+     "id": "rule05",
+     "label": "From the bill: bill_no matches From the payment: bill_no",
+     "status": "pass",
+     "detail": "From the bill: bill_no and From the payment: bill_no agree: JF3460."
+    },
+    {
+     "id": "rule06",
+     "label": "From the bill: farmer is the same name as From the slip: farmer",
+     "status": "pass",
+     "detail": "From the bill: farmer (Baljinder Singh) and From the slip: farmer (Baljinder Singh) are the same name: 100% alike, at least 85%."
+    },
+    {
+     "id": "rule07",
+     "label": "From the payment: payee is the same name as From the bill: farmer",
+     "status": "pass",
+     "detail": "From the payment: payee (Baljinder Singh) and From the bill: farmer (Baljinder Singh) are the same name: 100% alike, at least 85%."
+    },
+    {
+     "id": "rule08",
+     "label": "From the payment: account matches From the bill: account",
+     "status": "pass",
+     "detail": "From the payment: account and From the bill: account agree: XXXX6650."
+    },
+    {
+     "id": "rule09",
+     "label": "Days from weighing to bill is at least 0",
+     "status": "pass",
+     "detail": "Days from weighing to bill is 0, at least 0."
+    },
+    {
+     "id": "rule10",
+     "label": "Days from bill to payment is at least 0",
+     "status": "pass",
+     "detail": "Days from bill to payment is 2, at least 0."
+    },
+    {
+     "id": "rule11",
+     "label": "From the bill: moisture is at most 17",
+     "status": "pass",
+     "detail": "From the bill: moisture is 16.2, at most 17."
+    },
+    {
+     "id": "rule12",
+     "label": "Weight taken off per empty bag (kg) is at most 0.6",
+     "status": "pass",
+     "detail": "Weight taken off per empty bag (kg) is 0.58, at most 0.6."
+    },
+    {
+     "id": "rule13",
+     "label": "Deductions nobody has explained is at most 0",
+     "status": "pass",
+     "detail": "Deductions nobody has explained is 0, at most 0."
+    },
+    {
+     "id": "rule21",
+     "label": "Rupees short (far below zero means a misread or an overpayment) is at least -50",
+     "status": "pass",
+     "detail": "Rupees short (far below zero means a misread or an overpayment) is 0, at least -50."
+    },
+    {
+     "id": "rule14",
+     "label": "Slip: kg wrong in gross minus tare minus bags is at most 1",
+     "status": "pass",
+     "detail": "Slip: kg wrong in gross minus tare minus bags is 0, at most 1."
+    },
+    {
+     "id": "rule15",
+     "label": "Kg on the scale that are not on the bill is at most 1",
+     "status": "pass",
+     "detail": "Kg on the scale that are not on the bill is 0, at most 1."
+    },
+    {
+     "id": "rule16",
+     "label": "Rs per quintal below MSP is at most 0",
+     "status": "pass",
+     "detail": "Rs per quintal below MSP is 0, at most 0."
+    },
+    {
+     "id": "rule17",
+     "label": "Bill: Rs wrong in weight times rate is at most 2",
+     "status": "pass",
+     "detail": "Bill: Rs wrong in weight times rate is 0, at most 2."
+    },
+    {
+     "id": "rule18",
+     "label": "Buyer's charges taken from the farmer is at most 0",
+     "status": "pass",
+     "detail": "Buyer's charges taken from the farmer is 0, at most 0."
+    },
+    {
+     "id": "rule19",
+     "label": "Rs on the bill that were not paid is at most 2",
+     "status": "pass",
+     "detail": "Rs on the bill that were not paid is 0, at most 2."
+    },
+    {
+     "id": "rule20",
+     "label": "RUPEES THE FARMER IS SHORT is at most 5",
+     "status": "pass",
+     "detail": "RUPEES THE FARMER IS SHORT is 0, at most 5."
+    },
+    {
+     "id": "rule22",
+     "label": "ANSWER: worked out",
+     "status": "pass",
+     "detail": "ANSWER was read: PAID IN FULL."
+    }
+   ],
+   "figures": [
+    {
+     "label": "RUPEES THE FARMER IS SHORT",
+     "value": "0"
+    },
+    {
+     "label": "ANSWER",
+     "value": "PAID IN FULL"
+    }
+   ],
+   "tables": [],
+   "outcome": {
+    "status": "approve",
+    "title": "Passes every check",
+    "summary": "All 22 checks passed."
+   }
+  },
+  "facts": {
+   "e1": {
+    "title": "WEIGHBRIDGE SLIP",
+    "slip_no": "WB21003",
+    "date": "06/10/2026",
+    "farmer": "Baljinder Singh",
+    "bags": 79,
+    "gross_kg": 7340,
+    "tare_kg": 2410,
+    "empty_bags_kg": 46,
+    "net_kg": 4884
+   },
+   "e2": {
+    "title": "SALE BILL (to the farmer)",
+    "bill_no": "JF3460",
+    "date": "06/10/2026",
+    "farmer": "Baljinder Singh",
+    "slip_no": "WB21003",
+    "account": "XXXX6650",
+    "moisture": 16.2,
+    "grade": "Common",
+    "quintals": 48.84,
+    "rate": 2441,
+    "amount": 119218.44,
+    "net_payable": 118678.44,
+    "deductions": [
+     {
+      "name": "Unloading (labour)",
+      "amount": 540
+     }
+    ]
+   },
+   "e3": {
+    "title": "PAYMENT ADVICE",
+    "date": "08/10/2026",
+    "payee": "Baljinder Singh",
+    "account": "XXXX6650",
+    "bill_no": "JF3460",
+    "paid": 118678.44
+   },
+   "c1": {
+    "short": 0,
+    "answer": "PAID IN FULL"
+   }
+  },
+  "skipped": [
+   "r1",
+   "r2"
+  ],
+  "log": {
+   "name": "Workflow: C04-1-slip.jpg",
+   "startedAt": 1798478784547,
+   "endedAt": 1798478796138,
+   "entries": [
+    {
+     "block": "d1",
+     "title": "Weighbridge slip",
+     "type": "document",
+     "start": 1798478784547,
+     "end": 1798478787506,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "d2",
+     "title": "Sale bill",
+     "type": "document",
+     "start": 1798478787506,
+     "end": 1798478791281,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "e1",
+     "title": "From the slip",
+     "type": "extract",
+     "start": 1798478787508,
+     "end": 1798478790314,
+     "status": "done",
+     "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: title (text; the printed heading at the top of the page, exactly as printed; null if there is none), slip_no (a code written with no spaces), date (a date written DD/MM/YYYY; day first), farmer (text; the farmer's name only), bags (a number; number of bags), gross_kg (a number; gross weight, in kg), tare_kg (a number; tare weight, the empty vehicle, in kg), empty_bags_kg (a number; weight of empty bags, in kg; 0 if the slip has no such line), net_kg (a number; net weight exactly as printed; do not work it out). Use null for anything that is not on the page.",
+     "answer": "```json\n{\n  \"title\": \"WEIGHBRIDGE SLIP\",\n  \"slip_no\": \"WB-21003\",\n  \"date\": \"06/10/2026\",\n  \"farmer\": \"Baljinder Singh\",\n  \"bags\": 79,\n  \"gross_kg\": 7340,\n  \"tare_kg\": 2410,\n  \"empty_bags_kg\": 46,\n  \"net_kg\": 4884\n}\n```",
+     "retries": 0
+    },
+    {
+     "block": "d3",
+     "title": "Payment advice",
+     "type": "document",
+     "start": 1798478791282,
+     "end": 1798478793685,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "e2",
+     "title": "From the bill",
+     "type": "extract",
+     "start": 1798478791282,
+     "end": 1798478795282,
+     "status": "done",
+     "prompt": "Read the table \"deductions\" (every line under Deductions; an empty list if the bill has no Deductions table) on these pages. Reply with JSON only: {\"deductions\": [ one object for each row ]}. Each row has exactly these keys: name (text; what is taken off), amount (number; rupees taken off). Use null for anything missing. Leave out header and total rows.",
+     "answer": "[{\"name\": \"Unloading (labour)\", \"amount\": 540.0}]",
+     "retries": 0
+    },
+    {
+     "block": "e3",
+     "title": "From the payment",
+     "type": "extract",
+     "start": 1798478793685,
+     "end": 1798478796137,
+     "status": "done",
+     "prompt": "Read these fields from the page and reply with JSON only, using exactly these keys: title (text; the printed heading at the top of the page, exactly as printed; null if there is none), date (a date written DD/MM/YYYY; date of payment, day first), payee (text; paid to), account (a code written with no spaces; the value beside 'Bank account'), bill_no (a code written with no spaces; the value beside 'Against bill no.', not the bank account), paid (an amount as a plain number, with no currency sign or commas; amount credited). Use null for anything that is not on the page.",
+     "answer": "```json\n{\n    \"title\": \"PAYMENT ADVICE\",\n    \"date\": \"08/10/2026\",\n    \"payee\": \"Baljinder Singh\",\n    \"account\": \"XXXX6650\",\n    \"bill_no\": \"JF-3460\",\n    \"paid\": 118678.44\n}\n```",
+     "retries": 0
+    },
+    {
+     "block": "c1",
+     "title": "Full price checks",
+     "type": "check",
+     "start": 1798478796137,
+     "end": 1798478796138,
+     "status": "done",
+     "prompt": "",
+     "answer": "",
+     "retries": 0
+    },
+    {
+     "block": "r1",
+     "title": "Ask for the money",
+     "type": "review",
+     "start": 1798478796138,
+     "end": 1798478796138,
+     "status": "skipped",
+     "prompt": "",
+     "answer": "",
+     "retries": 0,
+     "note": "skipped"
+    },
+    {
+     "block": "r2",
+     "title": "A person decides",
+     "type": "review",
+     "start": 1798478796138,
+     "end": 1798478796138,
+     "status": "skipped",
+     "prompt": "",
+     "answer": "",
+     "retries": 0,
+     "note": "skipped"
+    }
+   ]
+  }
  }
 ]

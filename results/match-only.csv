@@ -1,0 +1,31 @@
+case,expected,match_only_check,workflow
+C01,PAID IN FULL,all match,PAID IN FULL
+C02,PAID IN FULL,all match,PAID IN FULL
+C03,PAID IN FULL,all match,PAID IN FULL
+C04,PAID IN FULL,all match,PAID IN FULL
+C05,PAID IN FULL,all match,PAID IN FULL
+C06,PAID IN FULL,all match,PAID IN FULL
+C07,PAID IN FULL,all match,PAID IN FULL
+C08,PAID IN FULL,all match,PAID IN FULL
+A09,ASK FOR THE MONEY,does not match: weight,ASK FOR THE MONEY
+A10,ASK FOR THE MONEY,all match,ASK FOR THE MONEY
+A11,ASK FOR THE MONEY,does not match: rate_sum,ASK FOR THE MONEY
+A12,ASK FOR THE MONEY,all match,ASK FOR THE MONEY
+A13,ASK FOR THE MONEY,does not match: paid,ASK FOR THE MONEY
+A14,ASK FOR THE MONEY,all match,ASK FOR THE MONEY
+A15,ASK FOR THE MONEY,all match,ASK FOR THE MONEY
+A16,ASK FOR THE MONEY,"does not match: bill_sum, paid",ASK FOR THE MONEY
+P17,A PERSON DECIDES,all match,A PERSON DECIDES
+P18,A PERSON DECIDES,does not match: account,A PERSON DECIDES
+P19,A PERSON DECIDES,does not match: slip_no,A PERSON DECIDES
+P20,A PERSON DECIDES,all match,A PERSON DECIDES
+P21,A PERSON DECIDES,"does not match: slip_no, weight",A PERSON DECIDES
+P22,A PERSON DECIDES,"does not match: bill_no, account, paid",A PERSON DECIDES
+P23,A PERSON DECIDES,"does not match: bill_no, account, paid",A PERSON DECIDES
+P24,A PERSON DECIDES,all match,A PERSON DECIDES
+F25,PAID IN FULL,all match,PAID IN FULL
+F26,PAID IN FULL,"does not match: weight, rate_sum, bill_sum, paid",A PERSON DECIDES
+F27,ASK FOR THE MONEY,all match,ASK FOR THE MONEY
+F28,ASK FOR THE MONEY,"does not match: weight, rate_sum, bill_sum, paid",A PERSON DECIDES
+F29,A PERSON DECIDES,does not match: slip_no,A PERSON DECIDES
+F30,A PERSON DECIDES,does not match: weight,A PERSON DECIDES
