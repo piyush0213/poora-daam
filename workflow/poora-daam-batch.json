@@ -1,0 +1,536 @@
+{
+ "id": "pooradaamb",
+ "name": "Poora Daam: was the farmer paid in full? (many farmers at once)",
+ "blocks": [
+  {
+   "id": "d1",
+   "title": "Weighbridge slip",
+   "type": "document",
+   "expected": "weighbridge slip",
+   "verify": false,
+   "onMismatch": "stop",
+   "sample": null,
+   "fileName": null,
+   "slot": "Weighbridge slip",
+   "after": [],
+   "batch": true
+  },
+  {
+   "id": "d2",
+   "title": "Sale bill",
+   "type": "document",
+   "expected": "mandi sale bill given to the farmer",
+   "verify": false,
+   "onMismatch": "stop",
+   "sample": null,
+   "fileName": null,
+   "slot": "Sale bill",
+   "after": [
+    "d1"
+   ],
+   "batch": true
+  },
+  {
+   "id": "d3",
+   "title": "Payment advice",
+   "type": "document",
+   "expected": "bank payment advice",
+   "verify": false,
+   "onMismatch": "stop",
+   "sample": null,
+   "fileName": null,
+   "slot": "Payment advice",
+   "after": [
+    "d2"
+   ],
+   "batch": true
+  },
+  {
+   "id": "e1",
+   "title": "From the slip",
+   "after": [
+    "d1"
+   ],
+   "type": "extract",
+   "doc": "d1",
+   "pages": {
+    "mode": "first",
+    "list": ""
+   },
+   "fields": [
+    {
+     "key": "title",
+     "kind": "str",
+     "hint": "the printed heading at the top of the page, exactly as printed; null if there is none"
+    },
+    {
+     "key": "slip_no",
+     "kind": "code",
+     "hint": ""
+    },
+    {
+     "key": "date",
+     "kind": "date",
+     "hint": "day first"
+    },
+    {
+     "key": "farmer",
+     "kind": "str",
+     "hint": "the farmer's name only"
+    },
+    {
+     "key": "bags",
+     "kind": "num",
+     "hint": "number of bags"
+    },
+    {
+     "key": "gross_kg",
+     "kind": "num",
+     "hint": "gross weight, in kg"
+    },
+    {
+     "key": "tare_kg",
+     "kind": "num",
+     "hint": "tare weight, the empty vehicle, in kg"
+    },
+    {
+     "key": "empty_bags_kg",
+     "kind": "num",
+     "hint": "weight of empty bags, in kg"
+    },
+    {
+     "key": "net_kg",
+     "kind": "num",
+     "hint": "net weight exactly as printed; do not work it out"
+    }
+   ],
+   "tables": [],
+   "when": null
+  },
+  {
+   "id": "e2",
+   "title": "From the bill",
+   "after": [
+    "d2"
+   ],
+   "type": "extract",
+   "doc": "d2",
+   "pages": {
+    "mode": "first",
+    "list": ""
+   },
+   "fields": [
+    {
+     "key": "title",
+     "kind": "str",
+     "hint": "the printed heading at the top of the page, exactly as printed; null if there is none"
+    },
+    {
+     "key": "bill_no",
+     "kind": "code",
+     "hint": ""
+    },
+    {
+     "key": "date",
+     "kind": "date",
+     "hint": "day first"
+    },
+    {
+     "key": "farmer",
+     "kind": "str",
+     "hint": "the farmer's name only"
+    },
+    {
+     "key": "slip_no",
+     "kind": "code",
+     "hint": "the weighbridge slip number written on the bill"
+    },
+    {
+     "key": "account",
+     "kind": "code",
+     "hint": "farmer bank account, as printed"
+    },
+    {
+     "key": "moisture",
+     "kind": "num",
+     "hint": "moisture percent"
+    },
+    {
+     "key": "grade",
+     "kind": "str",
+     "hint": "grade of the crop: Common or Grade A"
+    },
+    {
+     "key": "quintals",
+     "kind": "num",
+     "hint": "weight in quintals"
+    },
+    {
+     "key": "rate",
+     "kind": "money",
+     "hint": "rate per quintal"
+    },
+    {
+     "key": "amount",
+     "kind": "money",
+     "hint": "amount for the crop before deductions, exactly as printed; do not work it out"
+    },
+    {
+     "key": "net_payable",
+     "kind": "money",
+     "hint": "net payable exactly as printed; do not work it out"
+    }
+   ],
+   "tables": [
+    {
+     "key": "deductions",
+     "columns": [
+      {
+       "key": "name",
+       "kind": "str",
+       "hint": "what is taken off"
+      },
+      {
+       "key": "amount",
+       "kind": "money",
+       "hint": "rupees taken off"
+      }
+     ],
+     "hint": "every line under Deductions; an empty list if the bill has no Deductions table"
+    }
+   ],
+   "when": null
+  },
+  {
+   "id": "e3",
+   "title": "From the payment",
+   "after": [
+    "d3"
+   ],
+   "type": "extract",
+   "doc": "d3",
+   "pages": {
+    "mode": "first",
+    "list": ""
+   },
+   "fields": [
+    {
+     "key": "title",
+     "kind": "str",
+     "hint": "the printed heading at the top of the page, exactly as printed; null if there is none"
+    },
+    {
+     "key": "date",
+     "kind": "date",
+     "hint": "date of payment, day first"
+    },
+    {
+     "key": "payee",
+     "kind": "str",
+     "hint": "paid to"
+    },
+    {
+     "key": "account",
+     "kind": "code",
+     "hint": "bank account, as printed"
+    },
+    {
+     "key": "bill_no",
+     "kind": "code",
+     "hint": "the bill number this payment is against"
+    },
+    {
+     "key": "paid",
+     "kind": "money",
+     "hint": "amount credited"
+    }
+   ],
+   "tables": [],
+   "when": null
+  },
+  {
+   "id": "c1",
+   "title": "Full price checks",
+   "after": [
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "type": "check",
+   "rules": [
+    {
+     "id": "rule01",
+     "field": "",
+     "op": "equals",
+     "value": "true",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "calc": "has(e1.title, \"weighbridge\")",
+     "label": "Paper 1 is a weighbridge slip"
+    },
+    {
+     "id": "rule02",
+     "field": "",
+     "op": "equals",
+     "value": "true",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "calc": "has(e2.title, \"sale bill\")",
+     "label": "Paper 2 is a sale bill"
+    },
+    {
+     "id": "rule03",
+     "field": "",
+     "op": "equals",
+     "value": "true",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "calc": "has(e3.title, \"payment\")",
+     "label": "Paper 3 is a payment advice"
+    },
+    {
+     "id": "rule04",
+     "field": "e1.slip_no",
+     "op": "same_as",
+     "value": "",
+     "value2": "",
+     "other": "e2.slip_no",
+     "severity": "flag"
+    },
+    {
+     "id": "rule05",
+     "field": "e2.bill_no",
+     "op": "same_as",
+     "value": "",
+     "value2": "",
+     "other": "e3.bill_no",
+     "severity": "flag"
+    },
+    {
+     "id": "rule06",
+     "field": "e2.farmer",
+     "op": "name_match",
+     "value": "",
+     "value2": "",
+     "other": "e1.farmer",
+     "severity": "flag"
+    },
+    {
+     "id": "rule07",
+     "field": "e3.payee",
+     "op": "name_match",
+     "value": "",
+     "value2": "",
+     "other": "e2.farmer",
+     "severity": "flag"
+    },
+    {
+     "id": "rule08",
+     "field": "e3.account",
+     "op": "same_as",
+     "value": "",
+     "value2": "",
+     "other": "e2.account",
+     "severity": "flag"
+    },
+    {
+     "id": "rule09",
+     "field": "",
+     "op": "at_least",
+     "value": "0",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "calc": "days(e1.date, e2.date)",
+     "label": "Days from weighing to bill"
+    },
+    {
+     "id": "rule10",
+     "field": "",
+     "op": "at_least",
+     "value": "0",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "calc": "days(e2.date, e3.date)",
+     "label": "Days from bill to payment"
+    },
+    {
+     "id": "rule11",
+     "field": "e2.moisture",
+     "op": "at_most",
+     "value": "17",
+     "value2": "",
+     "other": "",
+     "severity": "flag"
+    },
+    {
+     "id": "rule12",
+     "field": "",
+     "op": "at_most",
+     "value": "0.6",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "calc": "e1.empty_bags_kg / e1.bags",
+     "label": "Weight taken off per empty bag (kg)"
+    },
+    {
+     "id": "rule13",
+     "field": "",
+     "op": "at_most",
+     "value": "0",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "calc": "howmany(not(has(e2.deductions[*].name, \"unloading\", \"cleaning\", \"labour\")) && not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))",
+     "label": "Deductions nobody has explained"
+    },
+    {
+     "id": "rule21",
+     "field": "",
+     "op": "at_least",
+     "value": "-50",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid, null), null)",
+     "label": "Rupees short (far below zero means a misread or an overpayment)"
+    },
+    {
+     "id": "rule14",
+     "field": "",
+     "op": "at_most",
+     "value": "1",
+     "value2": "",
+     "other": "",
+     "severity": "fail",
+     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, abs((e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e1.net_kg), null), null)",
+     "label": "Slip: kg wrong in gross minus tare minus bags"
+    },
+    {
+     "id": "rule15",
+     "field": "",
+     "op": "at_most",
+     "value": "1",
+     "value2": "",
+     "other": "",
+     "severity": "fail",
+     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e2.quintals * 100, null), null)",
+     "label": "Kg on the scale that are not on the bill"
+    },
+    {
+     "id": "rule16",
+     "field": "",
+     "op": "at_most",
+     "value": "0",
+     "value2": "",
+     "other": "",
+     "severity": "fail",
+     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - e2.rate, null), null)",
+     "label": "Rs per quintal below MSP"
+    },
+    {
+     "id": "rule17",
+     "field": "",
+     "op": "at_most",
+     "value": "2",
+     "value2": "",
+     "other": "",
+     "severity": "fail",
+     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, abs(e2.quintals * e2.rate - e2.amount), null), null)",
+     "label": "Bill: Rs wrong in weight times rate"
+    },
+    {
+     "id": "rule18",
+     "field": "",
+     "op": "at_most",
+     "value": "0",
+     "value2": "",
+     "other": "",
+     "severity": "fail",
+     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, howmany(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")), null), null)",
+     "label": "Buyer's charges taken from the farmer"
+    },
+    {
+     "id": "rule19",
+     "field": "",
+     "op": "at_most",
+     "value": "2",
+     "value2": "",
+     "other": "",
+     "severity": "fail",
+     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, e2.net_payable - e3.paid, null), null)",
+     "label": "Rs on the bill that were not paid"
+    },
+    {
+     "id": "rule20",
+     "field": "",
+     "op": "at_most",
+     "value": "5",
+     "value2": "",
+     "other": "",
+     "severity": "fail",
+     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid, null), null)",
+     "label": "RUPEES THE FARMER IS SHORT",
+     "key": "short"
+    },
+    {
+     "id": "rule22",
+     "field": "",
+     "op": "present",
+     "value": "",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "calc": "if(howmany(has(e1.title, \"weighbridge\"), has(e2.title, \"sale bill\"), has(e3.title, \"payment\"), e1.slip_no == e2.slip_no, e2.bill_no == e3.bill_no, e2.account == e3.account, (has(e2.farmer, e1.farmer) || has(e1.farmer, e2.farmer)), (has(e3.payee, e2.farmer) || has(e2.farmer, e3.payee)), days(e1.date, e2.date) >= 0, days(e2.date, e3.date) >= 0, e2.moisture <= 17, e1.empty_bags_kg / e1.bags <= 0.6, howmany(not(has(e2.deductions[*].name, \"unloading\", \"cleaning\", \"labour\")) && not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\"))) == 0, e1.net_kg > 0, e2.quintals * e2.rate > 0, e2.amount > 0, e2.net_payable > 0, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid >= 0 - 50) == 18, if(howmany(abs((e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e1.net_kg) > 1, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e2.quintals * 100 > 1, if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - e2.rate > 0, abs(e2.quintals * e2.rate - e2.amount) > 2, howmany(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")) > 0, e2.net_payable - e3.paid > 2, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid > 5) > 0, \"ASK FOR THE MONEY\", \"PAID IN FULL\"), \"A PERSON DECIDES\")",
+     "label": "ANSWER",
+     "key": "answer"
+    }
+   ],
+   "when": null
+  },
+  {
+   "id": "r1",
+   "title": "Ask for the money",
+   "after": [
+    "c1"
+   ],
+   "type": "review",
+   "editable": true,
+   "ports": true,
+   "when": {
+    "block": "c1",
+    "field": "answer",
+    "op": "equals",
+    "value": "ASK FOR THE MONEY"
+   },
+   "instruction": "The papers belong together and money is missing. Compare the red figures with the papers. If Patram misread one, correct it here. Approve, and the farmer asks the agent in writing for the amount in RUPEES THE FARMER IS SHORT."
+  },
+  {
+   "id": "r2",
+   "title": "A person decides",
+   "after": [
+    "c1"
+   ],
+   "type": "review",
+   "editable": true,
+   "ports": true,
+   "when": {
+    "block": "c1",
+    "field": "answer",
+    "op": "equals",
+    "value": "A PERSON DECIDES"
+   },
+   "instruction": "Code will not judge this one: a paper is unreadable, missing, wrong or about another sale, or there may be a fair reason. The yellow lines say which. Get the right paper or ask the farmer. Do not accuse anybody yet."
+  }
+ ],
+ "version": 2,
+ "real": [
+  "The farmer photographs three papers at a help desk.",
+  "If money is missing, the helper writes to the commission agent and the market committee with the amount."
+ ]
+}

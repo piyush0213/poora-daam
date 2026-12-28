@@ -44,6 +44,15 @@ rules=[
  rule("fail","at_most","2",calc=g("e2.net_payable - e3.paid"),label="Rs on the bill that were not paid"),
  rule("fail","at_most","5",calc=g(GAP),label="RUPEES THE FARMER IS SHORT",key="short"),
 ]
+# One plain answer. howmany() counts only what is surely true, so an unread value can never lead to "paid" or "ask".
+SURE=['has(e1.title, "weighbridge")','has(e2.title, "sale bill")','has(e3.title, "payment")',SAME,'e2.bill_no == e3.bill_no','e2.account == e3.account',
+ '(has(e2.farmer, e1.farmer) || has(e1.farmer, e2.farmer))','(has(e3.payee, e2.farmer) || has(e2.farmer, e3.payee))',
+ 'days(e1.date, e2.date) >= 0','days(e2.date, e3.date) >= 0','e2.moisture <= 17','e1.empty_bags_kg / e1.bags <= 0.6',
+ f'howmany(not({LAW}) && not({BAD})) == 0','e1.net_kg > 0','e2.quintals * e2.rate > 0','e2.amount > 0','e2.net_payable > 0',f'{GAP} >= 0 - 50']
+SHORT=[f'abs({NET} - e1.net_kg) > 1',f'{NET} - e2.quintals * 100 > 1',f'{RATE} - e2.rate > 0','abs(e2.quintals * e2.rate - e2.amount) > 2',f'howmany({BAD}) > 0','e2.net_payable - e3.paid > 2',f'{GAP} > 5']
+rules.insert(13,rule("flag","at_least","-50",calc=g(GAP),label="Rupees short (far below zero means a misread or an overpayment)"))
+rules.append(rule("flag","present",calc=f'if(howmany({", ".join(SURE)}) == {len(SURE)}, if(howmany({", ".join(SHORT)}) > 0, "ASK FOR THE MONEY", "PAID IN FULL"), "A PERSON DECIDES")',label="ANSWER",key="answer"))
+W=lambda v:dict(block="c1",field="answer",op="equals",value=v)
 wf=dict(id="pooradaam",name="Poora Daam: was the farmer paid in full?",blocks=[
  doc("d1","Weighbridge slip","weighbridge slip",[]),doc("d2","Sale bill","mandi sale bill given to the farmer",["d1"]),doc("d3","Payment advice","bank payment advice",["d2"]),
  ext("e1","From the slip","d1",[F("title","str",T),F("slip_no","code",""),F("date","date","day first"),F("farmer","str","the farmer's name only"),F("bags","num","number of bags"),F("gross_kg","num","gross weight, in kg"),F("tare_kg","num","tare weight, the empty vehicle, in kg"),F("empty_bags_kg","num","weight of empty bags, in kg"),F("net_kg","num","net weight exactly as printed; do not work it out")]),
@@ -51,7 +60,13 @@ wf=dict(id="pooradaam",name="Poora Daam: was the farmer paid in full?",blocks=[
    [dict(key="deductions",columns=[F("name","str","what is taken off"),F("amount","money","rupees taken off")],hint="every line under Deductions; an empty list if the bill has no Deductions table")]),
  ext("e3","From the payment","d3",[F("title","str",T),F("date","date","date of payment, day first"),F("payee","str","paid to"),F("account","code","bank account, as printed"),F("bill_no","code","the bill number this payment is against"),F("paid","money","amount credited")]),
  dict(id="c1",title="Full price checks",after=["e1","e2","e3"],type="check",rules=rules,when=None),
- dict(id="r1",title="Helper at the farmers' desk",after=["c1"],type="review",editable=True,ports=True,when=None,
-  instruction="Red means money is missing: compare the red figures with the papers, then approve so the farmer can ask for that amount. Yellow means code will not judge: a paper is unreadable, missing, wrong or about another sale, or the reason may be fair. All green: approve and file. If Patram misread a figure, correct it here before anybody is accused.")],
+ dict(id="r1",title="Ask for the money",after=["c1"],type="review",editable=True,ports=True,when=W("ASK FOR THE MONEY"),
+  instruction="The papers belong together and money is missing. Compare the red figures with the papers. If Patram misread one, correct it here. Approve, and the farmer asks the agent in writing for the amount in RUPEES THE FARMER IS SHORT."),
+ dict(id="r2",title="A person decides",after=["c1"],type="review",editable=True,ports=True,when=W("A PERSON DECIDES"),
+  instruction="Code will not judge this one: a paper is unreadable, missing, wrong or about another sale, or there may be a fair reason. The yellow lines say which. Get the right paper or ask the farmer. Do not accuse anybody yet.")],
  version=2,real=["The farmer photographs three papers at a help desk.","If money is missing, the helper writes to the commission agent and the market committee with the amount."])
 os.makedirs("workflow",exist_ok=True); json.dump(wf,open("workflow/poora-daam.json","w",encoding="utf-8"),indent=1,ensure_ascii=False)
+for b in wf["blocks"]:
+    if b["type"]=="document": b["batch"]=True
+wf["name"]+=" (many farmers at once)"; wf["id"]="pooradaamb"
+json.dump(wf,open("workflow/poora-daam-batch.json","w",encoding="utf-8"),indent=1,ensure_ascii=False)

@@ -387,6 +387,17 @@
      "label": "Deductions nobody has explained"
     },
     {
+     "id": "rule21",
+     "field": "",
+     "op": "at_least",
+     "value": "-50",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid, null), null)",
+     "label": "Rupees short (far below zero means a misread or an overpayment)"
+    },
+    {
      "id": "rule14",
      "field": "",
      "op": "at_most",
@@ -463,21 +474,55 @@
      "calc": "if(has(e1.title, \"weighbridge\") && has(e2.title, \"sale bill\") && has(e3.title, \"payment\"), if(e1.slip_no == e2.slip_no, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid, null), null)",
      "label": "RUPEES THE FARMER IS SHORT",
      "key": "short"
+    },
+    {
+     "id": "rule22",
+     "field": "",
+     "op": "present",
+     "value": "",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "calc": "if(howmany(has(e1.title, \"weighbridge\"), has(e2.title, \"sale bill\"), has(e3.title, \"payment\"), e1.slip_no == e2.slip_no, e2.bill_no == e3.bill_no, e2.account == e3.account, (has(e2.farmer, e1.farmer) || has(e1.farmer, e2.farmer)), (has(e3.payee, e2.farmer) || has(e2.farmer, e3.payee)), days(e1.date, e2.date) >= 0, days(e2.date, e3.date) >= 0, e2.moisture <= 17, e1.empty_bags_kg / e1.bags <= 0.6, howmany(not(has(e2.deductions[*].name, \"unloading\", \"cleaning\", \"labour\")) && not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\"))) == 0, e1.net_kg > 0, e2.quintals * e2.rate > 0, e2.amount > 0, e2.net_payable > 0, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid >= 0 - 50) == 18, if(howmany(abs((e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e1.net_kg) > 1, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) - e2.quintals * 100 > 1, if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - e2.rate > 0, abs(e2.quintals * e2.rate - e2.amount) > 2, howmany(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")) > 0, e2.net_payable - e3.paid > 2, (e1.gross_kg - e1.tare_kg - e1.empty_bags_kg) / 100 * if(e2.moisture <= 17, max(e2.rate, if(has(e2.grade, \"grade a\"), 2461, 2441)), e2.rate) - sum(pick(e2.deductions[*].amount, not(has(e2.deductions[*].name, \"commission\", \"arhtiya\", \"dami\", \"market fee\", \"cess\", \"rural development\")))) - e3.paid > 5) > 0, \"ASK FOR THE MONEY\", \"PAID IN FULL\"), \"A PERSON DECIDES\")",
+     "label": "ANSWER",
+     "key": "answer"
     }
    ],
    "when": null
   },
   {
    "id": "r1",
-   "title": "Helper at the farmers' desk",
+   "title": "Ask for the money",
    "after": [
     "c1"
    ],
    "type": "review",
    "editable": true,
    "ports": true,
-   "when": null,
-   "instruction": "Red means money is missing: compare the red figures with the papers, then approve so the farmer can ask for that amount. Yellow means code will not judge: a paper is unreadable, missing, wrong or about another sale, or the reason may be fair. All green: approve and file. If Patram misread a figure, correct it here before anybody is accused."
+   "when": {
+    "block": "c1",
+    "field": "answer",
+    "op": "equals",
+    "value": "ASK FOR THE MONEY"
+   },
+   "instruction": "The papers belong together and money is missing. Compare the red figures with the papers. If Patram misread one, correct it here. Approve, and the farmer asks the agent in writing for the amount in RUPEES THE FARMER IS SHORT."
+  },
+  {
+   "id": "r2",
+   "title": "A person decides",
+   "after": [
+    "c1"
+   ],
+   "type": "review",
+   "editable": true,
+   "ports": true,
+   "when": {
+    "block": "c1",
+    "field": "answer",
+    "op": "equals",
+    "value": "A PERSON DECIDES"
+   },
+   "instruction": "Code will not judge this one: a paper is unreadable, missing, wrong or about another sale, or there may be a fair reason. The yellow lines say which. Get the right paper or ask the farmer. Do not accuse anybody yet."
   }
  ],
  "version": 2,
